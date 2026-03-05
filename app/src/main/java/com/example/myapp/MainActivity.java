@@ -10,7 +10,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
+    Button b;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -20,5 +20,10 @@ public class MainActivity extends AppCompatActivity {
 //        b.setText("nfdjewbn");
 //        setContentView(b);
 //        getString(R.string.app_name);
+        b=findViewById(R.id.button);
+        b.setOnClickListener(v -> {
+            b.setText("bla");
+        });
+
     }
 }
