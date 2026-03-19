@@ -31,8 +31,8 @@ public class MainActivity extends AppCompatActivity {
         b.setOnClickListener( v -> {
             contador++;
             Random random = new Random();
-            int r = random.nextInt();
-            tv.setText(Integer.toString(contador));
+            int r = random.nextInt(100);
+            tv.setText(Integer.toString(r));
         });
     }
 }
