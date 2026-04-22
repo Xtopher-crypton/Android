@@ -1,58 +1,51 @@
 package com.example.myapp;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.Random;
-
 public class MainActivity extends AppCompatActivity {
-    Button buttonVoltar, buttonAvancar;
-    ImageView imageView;
-    Integer imagens[] = new Integer[]{
-            R.drawable.cachorro,
-            R.drawable.patinho,
-            R.drawable.porquinho,
-            R.drawable.gardem,
-            R.drawable.happy
-    };
 
-    int posicao=0;
+    Button b;
+    EditText edPeso, edAltura;
+    double calculoImc = 0;
+    TextView tv;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        getString(R.string.app_name);
 
-        buttonVoltar=findViewById(R.id.buttonVoltar);
-        buttonAvancar=findViewById(R.id.buttonAvancar);
-        imageView = findViewById(R.id.imageView);
+        b = findViewById(R.id.b);
+        tv = findViewById(R.id.Calculo);
+        edPeso = findViewById(R.id.edPeso);
+        edAltura = findViewById(R.id.edAltura);
 
-        buttonAvancar.setOnClickListener(v -> {
-            imageView.setImageResource(imagens[posicao]);
-            posicao++;
-            if(posicao >= 5){
-                posicao=0;
+        b.setOnClickListener( v -> {
+            if(edPeso.getText().toString().trim().isEmpty()){
+                edPeso.setError("Informe o peso");
+                edPeso.requestFocus();
+                return;
             }
-        });
 
-        buttonVoltar.setOnClickListener(v -> {
-            posicao--;
-            if(posicao < 0){
-                posicao=imagens.length-1;
+            if(edAltura.getText().toString().trim().isEmpty()) {
+                edAltura.setError("Informe a altura máxima");
+                edAltura.requestFocus();
+                return;
             }
-            imageView.setImageResource(imagens[posicao]);
+
+            double peso = Double.parseDouble(edPeso.getText().toString());
+            double altura = Double.parseDouble(edAltura.getText().toString());
+
+            calculoImc = peso / (altura * altura);
+
+            tv.setText("Seu IMC é: " + calculoImc);
 
         });
-
-
     }
 }
